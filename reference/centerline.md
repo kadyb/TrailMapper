@@ -2,10 +2,15 @@
 
 Generate a centerline.
 
+If you don't specify the start and end points, generating the centerline
+takes much longer. You can use the
+[terra::draw()](https://rspatial.github.io/terra/reference/draw.html)
+function to create points based on the map.
+
 ## Usage
 
 ``` r
-centerline(x, keep = 1, smooth = 0.3)
+centerline(x, keep = 1, smooth = 0.3, start_point = NULL, end_point = NULL)
 ```
 
 ## Arguments
@@ -27,6 +32,15 @@ centerline(x, keep = 1, smooth = 0.3)
 
   (Numeric). The smoothing factor of the centerline ranging from 0 to 1.
   The higher the value, the greater the smoothing. Default value is 0.3.
+
+- start_point:
+
+  A `SpatVector` containing the point that defines the start of the
+  line.
+
+- end_point:
+
+  A `SpatVector` containing a point that defines the end of the line.
 
 ## Value
 
