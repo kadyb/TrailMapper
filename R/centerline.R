@@ -1,4 +1,5 @@
-centerline = function(x, keep = 1, smooth = 0.3) {
+centerline = function(x, keep = 1, smooth = 0.3,
+                      start_point = NULL, end_point = NULL) {
 
   if (!inherits(x, "SpatVector")) {
     stop("`x` must be a SpatVector.")
@@ -8,7 +9,13 @@ centerline = function(x, keep = 1, smooth = 0.3) {
     x = terra::as.polygons(x)
   }
 
-  centerline = centerline::cnt_path_guess(x, keep = keep)
+  if (is.null(start_point) || is.null(end_point)) {
+    centerline = centerline::cnt_path_guess(x, keep = keep, method = "voronoi")
+  } else {
+    skeleton = cnt_skeleton(x, keep = keep, method = "voronoi")
+    centerline = cnt_path(skeleton, start_point, end_point)
+  }
+
   if (ncol(centerline) != 0) {
     terra::values(centerline) = NULL
   }
