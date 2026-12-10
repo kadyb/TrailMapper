@@ -21,7 +21,7 @@ centerline = function(x, keep = 1, smooth = 0.3,
   }
 
   if (smooth > 0 && !is.null(smooth)) {
-    centerline = .smooth_centerline(centerline, smooth = smooth)
+    centerline = geom_smooth(centerline, smooth = smooth)
   }
 
   centerline = terra::crop(centerline, x)

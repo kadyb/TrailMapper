@@ -1,5 +1,6 @@
 export(centerline)
 export(centerpoints)
-export(transects)
+export(geom_smooth)
 export(get_values)
 export(plot_transects)
+export(transects)
