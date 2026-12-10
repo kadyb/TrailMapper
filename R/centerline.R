@@ -34,16 +34,6 @@ centerline = function(x, keep = 1, smooth = 0.3,
 
 }
 
-.smooth_centerline = function(centerline, smooth = 0.3) {
-  crds = terra::crds(centerline)
-  idx = seq_len(nrow(crds))
-  smooth_x = stats::smooth.spline(idx, crds[, 1L], spar = smooth)$y
-  smooth_y = stats::smooth.spline(idx, crds[, 2L], spar = smooth)$y
-  centerline_smooth = terra::vect(cbind(smooth_x, smooth_y),
-                                  type = "lines", crs = terra::crs(centerline))
-  return(centerline_smooth)
-}
-
 .sinuosity = function(x, line_len) {
   coords = terra::crds(x)
   first = coords[1L, ]
