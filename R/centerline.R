@@ -12,8 +12,8 @@ centerline = function(x, keep = 1, smooth = 0.3,
   if (is.null(start_point) || is.null(end_point)) {
     centerline = centerline::cnt_path_guess(x, keep = keep, method = "voronoi")
   } else {
-    skeleton = cnt_skeleton(x, keep = keep, method = "voronoi")
-    centerline = cnt_path(skeleton, start_point, end_point)
+    skeleton = centerline::cnt_skeleton(x, keep = keep, method = "voronoi")
+    centerline = centerline::cnt_path(skeleton, start_point, end_point)
   }
 
   if (ncol(centerline) != 0) {
