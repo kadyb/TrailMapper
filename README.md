@@ -1,7 +1,8 @@
 # TrailMapper
 
 <!-- badges: start -->
-
+[![rcmdcheck](https://github.com/kadyb/TrailMapper/actions/workflows/rcmdcheck.yml/badge.svg)](https://github.com/kadyb/TrailMapper/actions/workflows/rcmdcheck.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/license/mit)
 <!-- badges: end -->
 
 **TrailMapper** is an R package for morphometric analysis of trails.
