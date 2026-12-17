@@ -53,7 +53,6 @@ library("terra")
 
 boundary = system.file("boundary.gpkg", package = "TrailMapper")
 boundary = vect(boundary)
-boundary$ID = 1 # this is now required to work
 
 cl = centerline(boundary, smooth = 0)
 

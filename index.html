@@ -70,7 +70,6 @@
 <span></span>
 <span><span class="va">boundary</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"boundary.gpkg"</span>, package <span class="op">=</span> <span class="st">"TrailMapper"</span><span class="op">)</span></span>
 <span><span class="va">boundary</span> <span class="op">=</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">vect</a></span><span class="op">(</span><span class="va">boundary</span><span class="op">)</span></span>
-<span><span class="va">boundary</span><span class="op">$</span><span class="va">ID</span> <span class="op">=</span> <span class="fl">1</span> <span class="co"># this is now required to work</span></span>
 <span></span>
 <span><span class="co"># create the centerline</span></span>
 <span><span class="va">cl</span> <span class="op">=</span> <span class="fu"><a href="reference/centerline.html">centerline</a></span><span class="op">(</span><span class="va">boundary</span>, smooth <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
