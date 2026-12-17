@@ -5,7 +5,7 @@ on:
     branches: [main, master]
   pull_request:
 
-name: rcmdcheck.yaml
+name: rcmdcheck
 
 permissions: read-all
 
