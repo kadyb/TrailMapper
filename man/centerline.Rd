@@ -44,4 +44,10 @@ cl = centerline(boundary, smooth = 0)
 
 plot(boundary, border = "grey")
 plot(cl, lwd = 2, add = TRUE)
+
+# using the start and end points
+p1 = vect(cbind(631877.5, 5814236), crs = crs(boundary))
+p2 = vect(cbind(631871, 5814218), crs = crs(boundary))
+
+cl = centerline(boundary, start_point = p1, end_point = p2, smooth = 0)
 }
