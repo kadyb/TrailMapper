@@ -38,7 +38,8 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_transects</span><span class="op">(</span><span class="va">x</span>, index <span class="op">=</span> <span class="cn">NULL</span>, fixed_elev <span class="op">=</span> <span class="cn">TRUE</span>, save_dir <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_transects</span><span class="op">(</span><span class="va">x</span>, index <span class="op">=</span> <span class="cn">NULL</span>, var <span class="op">=</span> <span class="cn">NULL</span>, ylab <span class="op">=</span> <span class="cn">NULL</span>, fixed_y <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>               save_dir <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -52,9 +53,16 @@
 <dd><p>(Numeric). Which transects should be displayed? The default
   is <code>NULL</code>, which displays all transects.</p></dd>
 
-  <dt id="arg-fixed-elev">fixed_elev<a class="anchor" aria-label="anchor" href="#arg-fixed-elev"></a></dt>
-<dd><p>(Logical). Should the Y-axis (elevation) be constant for
-  all transects? The default is <code>TRUE</code>.</p></dd>
+  <dt id="arg-var">var<a class="anchor" aria-label="anchor" href="#arg-var"></a></dt>
+<dd><p>(Numeric or character). Variable (column) to be plotted on the
+  Y-axis. The default is the elevation.</p></dd>
+
+  <dt id="arg-ylab">ylab<a class="anchor" aria-label="anchor" href="#arg-ylab"></a></dt>
+<dd><p>(Character). The Y-axis label. The default is the variable name.</p></dd>
+
+  <dt id="arg-fixed-y">fixed_y<a class="anchor" aria-label="anchor" href="#arg-fixed-y"></a></dt>
+<dd><p>(Logical). Should the Y-axis (e.g., elevation) be constant
+  for all transects? The default is <code>TRUE</code>.</p></dd>
 
   <dt id="arg-save-dir">save_dir<a class="anchor" aria-label="anchor" href="#arg-save-dir"></a></dt>
 <dd><p>The path to the directory where the images will be saved.
@@ -87,7 +95,7 @@ the image will be saved to disk in PNG format.</p>
 <span class="r-in"><span><span class="va">tr_smp</span> <span class="op">=</span> <span class="fu"><a href="get_values.html">get_values</a></span><span class="op">(</span><span class="va">DEM</span>, <span class="va">tr</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># plot transect no. 1</span></span></span>
-<span class="r-in"><span><span class="fu">plot_transects</span><span class="op">(</span><span class="va">tr_smp</span>, index <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_transects</span><span class="op">(</span><span class="va">tr_smp</span>, index <span class="op">=</span> <span class="fl">1</span>, ylab <span class="op">=</span> <span class="st">"Elevation [m]"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_transects-1.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

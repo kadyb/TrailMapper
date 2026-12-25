@@ -5,7 +5,8 @@ Plot transects.
 ## Usage
 
 ``` r
-plot_transects(x, index = NULL, fixed_elev = TRUE, save_dir = NULL, ...)
+plot_transects(x, index = NULL, var = NULL, ylab = NULL, fixed_y = TRUE,
+               save_dir = NULL, ...)
 ```
 
 ## Arguments
@@ -20,9 +21,18 @@ plot_transects(x, index = NULL, fixed_elev = TRUE, save_dir = NULL, ...)
   (Numeric). Which transects should be displayed? The default is `NULL`,
   which displays all transects.
 
-- fixed_elev:
+- var:
 
-  (Logical). Should the Y-axis (elevation) be constant for all
+  (Numeric or character). Variable (column) to be plotted on the Y-axis.
+  The default is the elevation.
+
+- ylab:
+
+  (Character). The Y-axis label. The default is the variable name.
+
+- fixed_y:
+
+  (Logical). Should the Y-axis (e.g., elevation) be constant for all
   transects? The default is `TRUE`.
 
 - save_dir:
@@ -58,5 +68,5 @@ tr = transects(cl, pts, boundary)
 tr_smp = get_values(DEM, tr)
 
 # plot transect no. 1
-plot_transects(tr_smp, index = 1)
+plot_transects(tr_smp, index = 1, ylab = "Elevation [m]")
 ```
