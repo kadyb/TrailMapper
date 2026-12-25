@@ -4,7 +4,8 @@
 \title{Plot transects}
 
 \usage{
-plot_transects(x, index = NULL, fixed_elev = TRUE, save_dir = NULL, ...)
+plot_transects(x, index = NULL, var = NULL, ylab = NULL, fixed_y = TRUE,
+               save_dir = NULL, ...)
 }
 
 \description{
@@ -16,8 +17,11 @@ Plot transects.
   include at least the following columns: ID, x, y, and elevation.}
   \item{index}{(Numeric). Which transects should be displayed? The default
   is \code{NULL}, which displays all transects.}
-  \item{fixed_elev}{(Logical). Should the Y-axis (elevation) be constant for
-  all transects? The default is \code{TRUE}.}
+  \item{var}{(Numeric or character). Variable (column) to be plotted on the
+  Y-axis. The default is the elevation.}
+  \item{ylab}{(Character). The Y-axis label. The default is the variable name.}
+  \item{fixed_y}{(Logical). Should the Y-axis (e.g., elevation) be constant
+  for all transects? The default is \code{TRUE}.}
   \item{save_dir}{The path to the directory where the images will be saved.
   The default value is \code{NULL}, which means they will not be saved to disk.}
   \item{...}{Parameters that will be passed to \code{\link{png}} such as
@@ -44,5 +48,5 @@ tr = transects(cl, pts, boundary)
 tr_smp = get_values(DEM, tr)
 
 # plot transect no. 1
-plot_transects(tr_smp, index = 1)
+plot_transects(tr_smp, index = 1, ylab = "Elevation [m]")
 }
