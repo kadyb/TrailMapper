@@ -43,5 +43,5 @@ tr = transects(cl, pts, boundary)
 tr_smp = get_values(DEM, tr)
 
 # plot transect no. 1
-plot_transects(tr_smp, index = 1)
+plot_transects(tr_smp, index = 1, ylab = "Elevation [m]")
 ```
